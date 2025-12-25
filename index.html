@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Les blagues de papa</title>
+
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#0f766e">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+  <style>
+    body{font-family:Arial,Helvetica,sans-serif;margin:0;padding:16px;background:#f4f7f6;color:#222}
+    h1{margin:0 0 6px 0}
+    p{margin:0 0 14px 0;color:#444}
+    .card{background:#fff;border-radius:10px;padding:16px;box-shadow:0 4px 10px rgba(0,0,0,.1)}
+    .q{font-size:20px;margin-bottom:10px}
+    .a{font-size:18px;color:#0f766e;display:none}
+    button{padding:10px 12px;margin:6px 6px 0 0;font-size:16px;border-radius:8px;border:1px solid #ccc;background:#fafafa}
+    .row{margin-top:10px}
+  </style>
+</head>
+<body>
+
+<h1>😂 Les blagues de papa</h1>
+<p>Des blagues françaises pour sourire tous les jours</p>
+
+<div class="card">
+  <div id="question" class="q">Appuie sur « Nouveau » 🙂</div>
+  <div id="answer" class="a"></div>
+
+  <div class="row">
+    <button id="newBtn">🎲 Nouveau</button>
+    <button id="revealBtn">🎁 Voir la chute</button>
+  </div>
+
+  <div class="row">
+    <button id="likeBtn">👍 J'aime</button>
+    <button id="dislikeBtn">👎 J'aime pas</button>
+  </div>
+</div>
+
+<script src="jokes.js" charset="utf-8"></script>
+
+<script>
+(function(){
+  function $(id){ return document.getElementById(id); }
+
+  var qEl = $('question');
+  var aEl = $('answer');
+
+  var jokesArr = (typeof jokes !== "undefined") ? jokes : [];
+
+  function nouveau(){
+    if(!jokesArr.length){
+      qEl.textContent = "Aucune blague trouvée 😕";
+      return;
+    }
+    var j = jokesArr[Math.floor(Math.random()*jokesArr.length)];
+    qEl.textContent = j.q;
+    aEl.textContent = j.a || "";
+    aEl.style.display = "none";
+  }
+
+  function reveal(){
+    aEl.style.display = "block";
+  }
+
+  $('newBtn').onclick = nouveau;
+  $('revealBtn').onclick = reveal;
+
+  nouveau();
+})();
+</script>
+
+</body>
+</html>
